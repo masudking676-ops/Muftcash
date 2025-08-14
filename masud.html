@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MuftCash AI — Free Cash Generator</title>
+  <meta name="description" content="MuftCash AI claims to generate free money using cutting‑edge AI. (Totally real… not a prank 😜)" />
+  <meta property="og:title" content="MuftCash AI — Free Cash Generator" />
+  <meta property="og:description" content="Invite‑only AI tool for instant cash drops. Try it now." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230ea5e9'/%3E%3Ctext x='50' y='60' text-anchor='middle' font-size='58' fill='white'%3EM%3C/text%3E%3C/svg%3E"/>
+  <style>
+    :root{
+      --bg: #0b1220;         /* slate-950 */
+      --card: #0f172a;       /* slate-900 */
+      --muted: #94a3b8;      /* slate-400 */
+      --text: #e2e8f0;       /* slate-200 */
+      --brand: #0ea5e9;      /* sky-500 */
+      --brand-2: #22d3ee;    /* cyan-400 */
+      --success: #22c55e;    /* green-500 */
+      --warn: #f59e0b;       /* amber-500 */
+      --danger: #ef4444;     /* red-500 */
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(14,165,233,.15), transparent),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(34,211,238,.12), transparent),
+                  var(--bg);
+      color: var(--text);
+    }
+    .wrap{ max-width: 1000px; margin: 0 auto; padding: 28px; }
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .logo{
+      width:44px; height:44px; border-radius:50%; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      display:grid; place-items:center; box-shadow: var(--shadow);
+      font-weight: 800; letter-spacing: .5px; color:white;
+    }
+    .brand h1{ margin:0; font-size: 28px; letter-spacing:.2px; }
+    .tag{ font-size: 13px; color: var(--muted); margin-top: 2px }
+    .badge{ font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(14,165,233,.12); color:#7dd3fc; border:1px solid rgba(125,211,252,.3) }
+
+    .hero{
+      background: linear-gradient(180deg, rgba(148,163,184,.06), transparent 60%), var(--card);
+      border: 1px solid rgba(148,163,184,.15);
+      border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+    }
+
+    .grid{ display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; }
+    @media (max-width: 880px){ .grid{ grid-template-columns: 1fr; } }
+
+    .panel{ background: #0c1426; border:1px solid rgba(148,163,184,.14); border-radius: var(--radius); padding:18px; }
+    .panel h3{ margin:0 0 10px; font-size:18px; color:#cbd5e1 }
+
+    .metrics{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px }
+    .metric{ background:#0b1324; border:1px dashed rgba(148,163,184,.2); border-radius:14px; padding:14px; text-align:center }
+    .metric b{ display:block; font-size:20px; margin-bottom:6px }
+    .metric small{ color: var(--muted) }
+
+    .progress-wrap{ margin:12px 0 16px; background:#0b1324; border-radius:999px; border:1px solid rgba(148,163,184,.18); overflow: hidden; }
+    .progress{ height:12px; width:0%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); transition: width .25s ease }
+
+    .status{ color: var(--muted); font-size:14px; min-height: 20px }
+
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 14px }
+    .btn{
+      appearance:none; border:none; cursor:not-allowed; opacity:.6;
+      padding:12px 18px; border-radius: 14px; font-weight: 700; letter-spacing:.2px;
+      background: linear-gradient(180deg, rgba(14,165,233,.9), rgba(14,165,233,.7));
+      color:white; box-shadow: 0 6px 18px rgba(14,165,233,.32);
+      transition: transform .12s ease, box-shadow .12s ease, opacity .2s ease;
+    }
+    .btn.ready{ cursor:pointer; opacity:1; }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(14,165,233,.38) }
+    .btn.secondary{ background: #0b1324; border:1px solid rgba(148,163,184,.2); color:#cbd5e1; box-shadow:none; cursor:pointer; opacity:1 }
+
+    footer{ color: var(--muted); font-size:12px; margin-top:18px; text-align:center }
+
+    /* Reveal screen */
+    .reveal{
+      position:fixed; inset:0; display:grid; place-items:center; padding:24px;
+      background: radial-gradient(1200px 700px at 20% -20%, rgba(34,211,238,.16), transparent),
+                  radial-gradient(900px 550px at 120% 10%, rgba(14,165,233,.16), transparent),
+                  #030712; z-index: 50;
+      animation: fadeIn .35s ease;
+    }
+    @keyframes fadeIn{ from { opacity:0 } to { opacity:1 } }
+    .reveal-card{
+      width:min(880px, 96vw); background:#020617; border:1px solid rgba(148,163,184,.22);
+      border-radius: 24px; padding: 28px; text-align:center; box-shadow: var(--shadow);
+    }
+    .reveal-card h1{ font-size: clamp(28px, 5vw, 42px); margin: 0 0 8px }
+    .reveal-card p{ color: var(--muted); margin: 0 0 18px }
+    .reveal-img{ width:min(640px, 92%); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.5); border:1px solid rgba(148,163,184,.25) }
+    .again{ margin-top:18px }
+
+    .pulse{ position:relative }
+    .pulse::after{
+      content:""; position:absolute; inset:-6px; border-radius:16px; border:2px solid rgba(34,211,238,.35);
+      filter: blur(2px); animation: pulse 1.6s ease infinite;
+    }
+    @keyframes pulse{ 0%{opacity:.7; transform: scale(.98)} 70%{opacity:0; transform: scale(1.08)} 100%{opacity:0} }
+
+    .logs{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      background:#0a1120; border:1px solid rgba(148,163,184,.14); border-radius:14px; padding:12px; height:160px; overflow:auto; }
+    .log{ font-size:13px; color:#9fb3d2; opacity:.95 }
+    .ok{ color:#86efac }
+    .warn{ color:#fde68a }
+    .err{ color:#fca5a5 }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">₹</div>
+        <div>
+          <h1>MuftCash <span style="opacity:.7">AI</span></h1>
+          <div class="tag">India's #1 AI Cash Assistant • Invite‑Only Beta</div>
+        </div>
+      </div>
+      <span class="badge">Verified on BharatPeeyNet</span>
+    </header>
+
+    <section class="hero">
+      <div class="grid">
+        <!-- LEFT: Generator panel -->
+        <div class="panel">
+          <h3>Free Cash Drop • ₹5000</h3>
+          <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+          <div id="status" class="status">Initializing MuftCash engine…</div>
+          <div class="actions">
+            <button id="claimBtn" class="btn" disabled>Claim Now</button>
+            <button id="shareBtn" class="btn secondary">Share Invite</button>
+          </div>
+          <div class="logs" id="logs" aria-live="polite"></div>
+        </div>
+
+        <!-- RIGHT: Metrics -->
+        <div class="panel">
+          <h3>Live Metrics</h3>
+          <div class="metrics">
+            <div class="metric"><b id="mtx1">₹0</b><small>Today's Payout</small></div>
+            <div class="metric"><b id="mtx2">0</b><small>Active Users</small></div>
+            <div class="metric"><b id="mtx3">0%</b><small>Success Rate</small></div>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+  </div>
+
+  <!-- Reveal layer (created dynamically) -->
+
+  <script>
+    // ===== Fake loader & logs =====
+    const progressEl = document.getElementById('progress');
+    const statusEl   = document.getElementById('status');
+    const logsEl     = document.getElementById('logs');
+    const claimBtn   = document.getElementById('claimBtn');
+    const shareBtn   = document.getElementById('shareBtn');
+
+    const steps = [
+      {t:"Connecting to UPI nodes…", cls:"log"},
+      {t:"Syncing Bharat blockchain shards…", cls:"log"},
+      {t:"Verifying KYC checksum…", cls:"log"},
+      {t:"Allocating ₹5000 test airdrop…", cls:"ok"},
+      {t:"Bypassing rate‑limit (Tier‑1)…", cls:"warn"},
+      {t:"Finalizing transfer window…", cls:"ok"},
+      {t:"Almost there… tap Claim to receive!", cls:"ok"}
+    ];
+
+    let p = 0, i = 0;
+
+    function addLog(text, cls="log"){ const div = document.createElement('div'); div.className = `log ${cls}`; div.textContent = `› ${text}`; logsEl.appendChild(div); logsEl.scrollTop = logsEl.scrollHeight; }
+
+    const loader = setInterval(()=>{
+      p = Math.min(100, p + Math.floor(Math.random()*13)+7);
+      progressEl.style.width = p + '%';
+      const step = steps[i] || steps[steps.length-1];
+      statusEl.textContent = step.t;
+      addLog(step.t, step.cls);
+      i++;
+
+      // Update fun metrics
+      document.getElementById('mtx1').textContent = '₹' + (p*50).toLocaleString('en-IN');
+      document.getElementById('mtx2').textContent = Math.floor(1200 + p*3).toLocaleString('en-IN');
+      document.getElementById('mtx3').textContent = (60 + Math.floor(p/4)) + '%';
+
+      if(p >= 100){
+        clearInterval(loader);
+        claimBtn.disabled = false; claimBtn.classList.add('ready','pulse');
+        claimBtn.textContent = 'Claim ₹5000 Now';
+        statusEl.textContent = 'Window open: press Claim within 10s';
+        // Auto‑reveal fallback after a few seconds (in case they don't click)
+        setTimeout(()=>{ if(!window._revealed) reveal(); }, 7000);
+      }
+    }, 700);
+
+    shareBtn.addEventListener('click', ()=>{
+      addLog('Invite link copied to clipboard!', 'ok');
+      navigator.clipboard?.writeText(location.href);
+    });
+
+    claimBtn.addEventListener('click', reveal);
+
+    // ===== Reveal (the prank) =====
+    function reveal(){
+      if(window._revealed) return; window._revealed = true;
+      const r = document.createElement('div'); r.className = 'reveal';
+      r.innerHTML = `
+        <div class="reveal-card">
+          <h1>Kesa laga mera majak? 😂</h1>
+          <p>Subscribe karna mat bhoolna! ❤️
+For educational use only. Results may vary. (psst… totally not a prank 😅)</p>
+
+                    <div class="again">
+            <button class="btn secondary" onclick="location.reload()">Again?</button>
+          </div>
+        </div>`;
+      document.body.appendChild(r);
+      burstEmojis();
+    }
+
+    // Simple emoji confetti for extra drama
+    function burstEmojis(){
+      const emojis = ['😂','🤣','😜','🪙','₹','🎉'];
+      for(let k=0;k<30;k++){
+        const s = document.createElement('div');
+        s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        s.style.position = 'fixed'; s.style.left = Math.random()*100 + 'vw'; s.style.top = '-10vh';
+        s.style.fontSize = (24 + Math.random()*26) + 'px'; s.style.filter = 'drop-shadow(0 4px 8px rgba(0,0,0,.5))';
+        s.style.transition = 'transform 1.2s cubic-bezier(.2,.7,.2,1), opacity 1.2s linear';
+        s.style.zIndex = 60;
+        document.body.appendChild(s);
+        requestAnimationFrame(()=>{
+          s.style.transform = `translateY(${110 + Math.random()*40}vh) rotate(${(Math.random()*.6-.3)}turn)`;
+          s.style.opacity = 0;
+        });
+        setTimeout(()=>s.remove(), 1400);
+      }
+    }
+  </script>
+</body>
+</html>
